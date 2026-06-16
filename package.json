@@ -102,6 +102,13 @@
           "name": "@electron-forge/plugin-webpack",
           "config": {
             "mainConfig": "./webpack.main.config.js",
+            "devServer": {
+              "client": {
+                "overlay": {
+                  "runtimeErrors": false
+                }
+              }
+            },
             "renderer": {
               "config": "./webpack.renderer.config.js",
               "entryPoints": [
