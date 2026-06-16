@@ -2,7 +2,7 @@
   "name": "ufo",
   "productName": "ufo",
   "main": ".webpack/main",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Custom Filemanager to make notes where you need them.",
   "scripts": {
     "start": "electron-forge start",
@@ -47,7 +47,8 @@
     "scroll-into-view": "^1.8.0",
     "slate": "^0.19.20",
     "tldjs": "^1.7.0",
-    "trash": "^4.0.0"
+    "trash": "^4.0.0",
+    "update-electron-app": "^3.2.0"
   },
   "devDependencies": {
     "@babel/core": "^7.23.0",

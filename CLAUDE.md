@@ -75,3 +75,37 @@ The folder editor uses **Slate v0.19** (old imperative API — `Raw`, `Editor`, 
 ### Styling
 
 Single LESS theme at `src/themes/light/less/style.less`, which imports all other `.less` files. Compiled by webpack via `less-loader → css-loader → style-loader`.
+
+## Versioning & Releases
+
+This project uses [Semantic Versioning](https://semver.org/) and [Conventional Commits](https://www.conventionalcommits.org/).
+
+### Commit Message Format
+
+| Prefix | Meaning | Version Bump |
+|---|---|---|
+| `fix:` | Bug fix | Patch (`1.0.1`) |
+| `feat:` | New feature | Minor (`1.1.0`) |
+| `feat!:` / `BREAKING CHANGE:` | Breaking change | Major (`2.0.0`) |
+| `chore:`, `docs:`, `refactor:`, `test:` | Non-release change | none |
+
+### Release Process (Claude's role)
+
+Before every release, Claude must:
+
+1. Run `git log <last-tag>..HEAD --oneline` to list all commits since the last release tag
+2. Analyze the diff to understand the actual impact of changes
+3. Propose the new version with a brief justification, e.g.: *"Bumping to v1.2.0 (Minor) — feat: markdown editor introduces new user-facing functionality without breaking changes"*
+4. Wait for explicit user confirmation
+5. Update `version` in `package.json`
+6. Commit: `chore: bump version to vX.Y.Z`
+7. Push to master
+8. Instruct the user to start the workflow manually in GitHub Actions (Actions → Release → Run workflow → select platform)
+
+**Never bump the version without explaining the reasoning and receiving explicit confirmation.**
+
+### GitHub Actions Release Workflow
+
+File: `.github/workflows/release.yml`  
+Trigger: Manual (`workflow_dispatch`) — go to GitHub → Actions → Release → Run workflow → select `windows` or `mac`.  
+The workflow reads the version from `package.json` and creates/updates a GitHub Release tagged `vX.Y.Z` with the installer artifacts.
