@@ -11,6 +11,9 @@ on:
           - windows
           - mac
 
+permissions:
+  contents: write
+
 jobs:
   build-windows:
     if: ${{ github.event.inputs.platform == 'windows' }}
