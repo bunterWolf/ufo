@@ -2,7 +2,7 @@
   "name": "ufo",
   "productName": "ufo",
   "main": ".webpack/main",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Custom Filemanager to make notes where you need them.",
   "scripts": {
     "start": "electron-forge start",
