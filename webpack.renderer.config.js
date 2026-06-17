@@ -1,5 +1,13 @@
+const path = require('path');
+
 module.exports = {
   target: 'electron-renderer',
+  resolve: {
+    alias: {
+      'proxyquire': path.resolve(__dirname, 'src/proxyquire-stub.js'),
+    },
+    extensions: ['.js', '.jsx'],
+  },
   module: {
     rules: [
       {
@@ -20,8 +28,5 @@ module.exports = {
         type: 'asset/resource',
       },
     ],
-  },
-  resolve: {
-    extensions: ['.js', '.jsx'],
   },
 };
