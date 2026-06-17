@@ -1,8 +1,7 @@
 //@flow
 import React from "react";
 
-import electron from "electron";
-const { app } = electron.remote;
+import { app } from "@electron/remote";
 
 type Props = {
   path: string
@@ -31,12 +30,11 @@ export default class DisplayUnavailable extends React.Component {
 
   requestIcon = (path: string) => {
     console.log(path);
-    app.getFileIcon(path, (error, image) => {
+    app.getFileIcon(path).then(image => {
       this.setState({
-        previewImage: "data:image/png;base64," +
-          image.toPNG().toString("base64")
+        previewImage: "data:image/png;base64," + image.toPNG().toString("base64")
       });
-    });
+    }).catch(() => {});
   };
 
   render() {

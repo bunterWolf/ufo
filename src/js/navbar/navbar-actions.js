@@ -1,6 +1,7 @@
 //@flow
 import storage from "electron-json-storage";
-import { remote } from "electron";
+import { app as remoteApp } from "@electron/remote";
+storage.setDataPath(remoteApp.getPath("userData"));
 import _ from "lodash";
 import nodePath from "path";
 // import drivelist from "drivelist";
@@ -48,7 +49,7 @@ export function groupsLoad(data: Object | boolean) {
 
 function groupsCreateDefault() {
   return function(dispatch: Function, getState: Function) {
-    const app = remote.app;
+    const app = remoteApp;
     dispatch(
       groupCreate("Favourites", [
         getItemFromPath(app.getPath("home")),

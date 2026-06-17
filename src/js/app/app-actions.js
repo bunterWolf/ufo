@@ -6,8 +6,7 @@ import nodePath from "path";
 import * as selectors from "./app-selectors";
 import FileSystem from "../filesystem/watch/fs-watch-index";
 import * as Storage from "../utils/storage";
-import { remote } from "electron";
-const app = remote.app;
+import { app } from "@electron/remote";
 
 import type { ThunkArgs, Action } from "../types";
 

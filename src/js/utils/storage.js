@@ -1,9 +1,8 @@
 //@flow
-import { remote } from "electron";
+import { app } from "@electron/remote";
 import fs from "fs";
 import nodePath from "path";
 import * as types from "../types";
-const app = remote.app;
 
 type Task = {
   name: string,

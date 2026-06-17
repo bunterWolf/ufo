@@ -9,7 +9,7 @@ import AppControls from "../../app/components/app-controls";
 import ReadOnlyToggle from "../../app/components/read-only-toggle";
 
 import _ from "lodash";
-import { remote } from "electron";
+import { getCurrentWindow } from "@electron/remote";
 import classnames from "classnames";
 import * as dragndrop from "../../utils/dragndrop";
 import * as types from "../navbar-types";

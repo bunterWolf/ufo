@@ -1,6 +1,6 @@
 //@flow
 import React from "react";
-import { remote } from "electron";
+import { getCurrentWindow } from "@electron/remote";
 
 export default class WindowControls extends React.Component {
   constructor(props: any) {
@@ -14,21 +14,21 @@ export default class WindowControls extends React.Component {
           key={1}
           className="window-controls__close"
           onClick={() => {
-            remote.getCurrentWindow().close();
+            getCurrentWindow().close();
           }}
         />
         <button
           key={2}
           className="window-controls__minimize"
           onClick={() => {
-            remote.getCurrentWindow().minimize();
+            getCurrentWindow().minimize();
           }}
         />
         <button
           key={3}
           className="window-controls__maximize"
           onClick={() => {
-            remote.getCurrentWindow().maximize();
+            getCurrentWindow().maximize();
           }}
         />
       </div>

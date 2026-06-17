@@ -4,7 +4,7 @@ import ReactDOM from "react-dom";
 import { connect } from "react-redux";
 import { List } from "immutable";
 import classnames from "classnames";
-import { remote } from "electron";
+import { getCurrentWindow } from "@electron/remote";
 
 import {
   FOLDER_DEFAULT_WIDTH,
@@ -70,7 +70,7 @@ class ViewPlacer extends React.Component {
     };
     this.state = { ...this.state, ...this.calcStateByProps(props) };
 
-    remote.getCurrentWindow().on("resize", () => {
+    getCurrentWindow().on("resize", () => {
       // Calcualte everything again if the Windows is getting resized
       this.setState(this.calcStateByProps(this.props));
     });

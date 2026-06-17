@@ -7,8 +7,8 @@ import fsWrite from "../filesystem/write/fs-write-index";
 import * as c from "./file-item-constants";
 import fsRename from "../filesystem/rename/rename-index";
 import nodePath from "path";
-import { ipcRenderer, shell, remote } from "electron";
-const { Menu, MenuItem } = remote;
+import { ipcRenderer, shell } from "electron";
+import { Menu, MenuItem, getCurrentWindow } from "@electron/remote";
 
 import type { ThunkArgs } from "../types";
 
@@ -18,7 +18,7 @@ import type { ThunkArgs } from "../types";
 export function open(file: string) {
   return (dispatch: Function, getState: Function) => {
     getPathArray(file, getState).forEach(filePath => {
-      shell.openItem(filePath);
+      shell.openPath(filePath);
     });
   };
 }
@@ -106,7 +106,7 @@ export function showContextMenu(
         }
       })
     );
-    menu.popup(remote.getCurrentWindow());
+    menu.popup(getCurrentWindow());
   };
 }
 

@@ -9,6 +9,7 @@ import "./logger";
 import ipcListener from "./main-ipc";
 import { app, BrowserWindow, protocol, globalShortcut } from "electron";
 import { updateElectronApp } from "update-electron-app";
+import { initialize as remoteInitialize, enable as remoteEnable } from "@electron/remote/main";
 import windowStateKeeper from "electron-window-state";
 import os from "os";
 import loadAppMenu from "./menu/main-menu";
@@ -17,6 +18,7 @@ let window;
 let mainWindowState;
 
 app.on("ready", function() {
+  remoteInitialize();
   updateElectronApp({ repo: "bunterWolf/ufo" });
   loadAppMenu();
 
@@ -70,10 +72,10 @@ function startWindow() {
     frame: false,
     webPreferences: {
       nodeIntegration: true,
-      contextIsolation: false,
-      enableRemoteModule: true
+      contextIsolation: false
     }
   });
+  remoteEnable(window.webContents);
   window.loadURL(MAIN_WINDOW_WEBPACK_ENTRY);
   window.webContents.on("will-navigate", event => {
     // Disable Navigation
