@@ -83,7 +83,6 @@
   "config": {
     "forge": {
       "packagerConfig": {
-        "icon": "./src/icon/icon",
         "overwrite": true
       },
       "makers": [
