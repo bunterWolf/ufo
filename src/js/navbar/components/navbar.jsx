@@ -9,7 +9,7 @@ import AppControls from "../../app/components/app-controls";
 import ReadOnlyToggle from "../../app/components/read-only-toggle";
 
 import _ from "lodash";
-import { remote } from "electron";
+import { getCurrentWindow } from "@electron/remote";
 import classnames from "classnames";
 import * as dragndrop from "../../utils/dragndrop";
 import * as types from "../navbar-types";
@@ -65,8 +65,9 @@ class Navbar extends React.Component {
             {groupConfig => {
               return (
                 <div>
-                  {groupConfig.map(({ key, data, style }, position) => (
-                    <NavGroup
+                  {groupConfig.map(({ key, data, style }, position) => {
+                    if (!data || !data.group) return null;
+                    return (<NavGroup
                       key={data.group.id}
                       group={data.group}
                       position={position}
@@ -77,8 +78,8 @@ class Navbar extends React.Component {
                       setDraggingGroup={this.setDraggingGroup}
                       clearDraggingGroup={this.clearDraggingGroup}
                       onGroupMove={this.handleGroupMove}
-                    />
-                  ))}
+                    />);
+                  })}
                 </div>
               );
             }}

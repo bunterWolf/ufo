@@ -5,7 +5,7 @@ import Filter from "../filesystem/filter/filter-index";
 import Rename from "../filesystem/rename/rename-index";
 import App from "../app/app-index";
 import Config from "../config/config-index";
-import { remote } from "electron";
+import { getCurrentWindow } from "@electron/remote";
 import { getStore } from "../app";
 
 export function windowActionHandler(
@@ -50,7 +50,7 @@ const actionMap: ActionMap = {
     (dispatch, getState) => {
       let selectedFile = Selection.selectors.getFocusedFile(getState());
       if (selectedFile) {
-        remote.getCurrentWindow().previewFile(selectedFile);
+        getCurrentWindow().previewFile(selectedFile);
       }
     }
 };

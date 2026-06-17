@@ -1,6 +1,5 @@
 //@flow
-import { remote, Menu, MenuItem } from "electron";
-const { app } = remote;
+import { app, Menu, MenuItem } from "@electron/remote";
 import React from "react";
 import ReactDOM from "react-dom";
 import { connect } from "react-redux";
@@ -180,16 +179,14 @@ class FileItemComp extends React.Component {
       this.props.file.get("stats") &&
       this.props.file.get("stats").isFile()
     ) {
-      app.getFileIcon(path, { size: "small" }, (error, image) => {
-        if (!error) {
-          this.setImmState(prevState =>
-            prevState.set(
-              "icon",
-              "data:image/png;base64," + image.toPNG().toString("base64")
-            )
-          );
-        }
-      });
+      app.getFileIcon(path, { size: "small" }).then(image => {
+        this.setImmState(prevState =>
+          prevState.set(
+            "icon",
+            "data:image/png;base64," + image.toPNG().toString("base64")
+          )
+        );
+      }).catch(() => {});
     }
   };
 

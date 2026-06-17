@@ -261,33 +261,6 @@ export default function RichText(): any {
         </div>
       );
     },
-    // @TODO
-    // onKeyDown: (e, data, state) => {
-    //   if (!data.isMod) return;
-    //   let mark;
-    //
-    //   switch (data.key) {
-    //     case "b":
-    //       mark = "bold";
-    //       break;
-    //     case "i":
-    //       mark = "italic";
-    //       break;
-    //     case "u":
-    //       mark = "underlined";
-    //       break;
-    //     case "`":
-    //       mark = "code";
-    //       break;
-    //     default:
-    //       return;
-    //   }
-    //
-    //   state = state.transform().toggleMark(mark).apply();
-    //
-    //   e.preventDefault();
-    //   return state;
-    // },
     onPaste: (e: Event, data: Object, state: any) => {
       if (data.type != "text" && data.type != "html") return;
       if (!isUrl(data.text)) return;

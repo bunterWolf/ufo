@@ -4,8 +4,7 @@ import classnames from "classnames";
 import Button from "../../general-components/button";
 import { keyEventToActionMapper } from "../../shortcuts/key-event-handler";
 import { keyMap } from "../../shortcuts/key-map";
-import { remote } from "electron";
-const { Menu, MenuItem } = remote;
+import { Menu, MenuItem, getCurrentWindow } from "@electron/remote";
 
 //@TODO remove this.props.hideButtonText
 
@@ -62,7 +61,7 @@ export default class NavGroupTitle extends React.Component {
           "nav-bar-group__title--editing": this.state.editGroupTitle
         })}
         onClick={this.props.onToggleGroup}
-        onContextMenu={!this.props.isDiskGroup && this.onContextMenu}
+        onContextMenu={!this.props.isDiskGroup ? this.onContextMenu : null}
       >
         <div className="nav-bar-group__title__arrow" />
         {title}
@@ -138,6 +137,6 @@ export default class NavGroupTitle extends React.Component {
       })
     );
 
-    menu.popup(remote.getCurrentWindow());
+    menu.popup(getCurrentWindow());
   };
 }
