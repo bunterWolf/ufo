@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository. See `README.md` for the general project description, features, and end-user installation instructions.
 
 ## Commands
 
@@ -26,7 +26,7 @@ UFO is an **Electron desktop file manager** where users can annotate folders wit
 ### Process split
 
 **Main process** (`src/js/main/`):
-- `main.js` — app entry point; creates the BrowserWindow, registers the `local://` protocol (for serving local images), sets up the `Ctrl+Shift+I` DevTools shortcut, and calls `ipcListener()`
+- `main.js` — app entry point; creates the BrowserWindow, registers the `local://` protocol (for serving local images), wires up `update-electron-app` for automatic updates (checks GitHub Releases on startup — see `docs/superpowers/specs/2026-06-16-build-release-autoupdate-design.md`), sets up the `Ctrl+Shift+I` DevTools shortcut, and calls `ipcListener()`
 - `main-ipc.js` — IPC handlers: `ondragstart` (native drag-and-drop) and `writeFile` (file save from renderer)
 - `logger.js` — configures electron-log, patches `console.*` in main, and relays `ufo-log` IPC messages from the renderer into the same log file
 
@@ -62,7 +62,7 @@ Components import peer features by their index, never directly into internals.
 
 ### Slate editor
 
-The folder editor uses **Slate v0.19** (old imperative API — `Raw`, `Editor`, `state`). Rich-text types are defined in `slate-extensions/rich-text-types.js`. Folder notes are serialized to markdown and saved as an `.index` file inside each folder (see `folder-editor-constants.js` for `INDEX_BASE_NAME`). Saves are debounced 5 s after the last edit, and forced on unmount.
+The folder editor uses **Slate v0.19** (old imperative API — `Raw`, `Editor`, `state`). Rich-text types are defined in `slate-extensions/rich-text-types.js`. Folder notes are serialized to markdown and saved as an `index.md` file inside each folder (see `folder-editor-constants.js` for `INDEX_BASE_NAME`). Saves are debounced 5 s after the last edit, and forced on unmount.
 
 ### Persistence
 
